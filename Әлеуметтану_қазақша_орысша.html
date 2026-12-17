@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Әлеуметтану: 120 сұрақ, 12 нұсқа</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Smooth fade & slide transitions */
+        .fade-in {
+            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Flashcard flip effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.55s cubic-bezier(0.2, 0.85, 0.4, 1.1);
+            transform-style: preserve-3d;
+        }
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-brand-700 transition-colors">
+                    Ә
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Әлеуметтану</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">120 сұрақ • 12 нұсқа</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2">
+                <label for="language-select" class="sr-only">Тіл / Язык</label>
+                <select id="language-select" onchange="changeLanguage(this.value)" aria-label="Тіл / Язык"
+                    class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-indigo-200">
+                    <option value="kk">Қазақша</option>
+                    <option value="ru">Русский</option>
+                </select>
+                <button id="header-home-btn" onclick="goHome()" class="hidden px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 hover:text-slate-900 transition-colors">
+                    ← Нұсқаларға оралу
+                </button>
+                <button onclick="openResetModal()" title="Прогрессті тазалау" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- VIEW 1: DASHBOARD / HOME -->
+        <section id="view-home" class="fade-in space-y-8">
+            <!-- Hero & Overall Progress Card -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+                            Емтиханға дайындық базасы
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Әлеуметтану: 120 сұрақ, 12 нұсқа
+                        </h2>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            Нұсқаны таңдап, тест тапсырыңыз немесе флэш-карталар арқылы сұрақтарды жылдам жаттаңыз. Барлық нәтижелер браузерде сақталады.
+                        </p>
+                    </div>
+
+                    <!-- Overall Progress Box -->
+                    <div class="w-full md:w-72 shrink-0 bg-slate-50 rounded-2xl p-5 border border-slate-200/70">
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                            <span>Жалпы прогресс</span>
+                            <span id="overall-progress-pct" class="text-brand-600">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-3">
+                            <div id="overall-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-white rounded-xl p-2.5 border border-slate-100">
+                                <div id="overall-completed" class="text-lg font-bold text-slate-900">0 / 12</div>
+                                <div class="text-[11px] text-slate-500">Аяқталған нұсқа</div>
+                            </div>
+                            <div class="bg-white rounded-xl p-2.5 border border-slate-100">
+                                <div id="overall-score" class="text-lg font-bold text-emerald-600">0 / 120</div>
+                                <div class="text-[11px] text-slate-500">Үздік жалпы балл</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="mt-6 pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span class="text-sm font-semibold text-slate-700">Дайындалу режимін таңдаңыз:</span>
+                    <div class="inline-flex p-1 bg-slate-100 rounded-2xl border border-slate-200/60 w-full sm:w-auto">
+                        <button id="mode-quiz-btn" onclick="setMode('quiz')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm">
+                            Тест режимі (4 жауаптан)
+                        </button>
+                        <button id="mode-flash-btn" onclick="setMode('flashcard')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                            Жаттау / Флэш-карта режимі
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12 Variants Grid -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-slate-900">Нұсқаларды таңдау</h3>
+                    <span id="mode-badge" class="text-xs font-medium px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                        Қазіргі режим: Тест
+                    </span>
+                </div>
+                <div id="variants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Variant cards injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: TEST MODE -->
+        <section id="view-quiz" class="hidden fade-in max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 shadow-sm">
+                <!-- Quiz Header & Progress -->
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span id="quiz-variant-badge" class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">
+                            1-нұсқа
+                        </span>
+                        <span id="quiz-question-counter" class="text-sm font-semibold text-slate-600">
+                            Сұрақ 1 / 10
+                        </span>
+                    </div>
+                    <div class="text-sm font-semibold text-emerald-600">
+                        Дұрыс: <span id="quiz-live-score">0</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-8">
+                    <div id="quiz-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="mb-7">
+                    <span id="quiz-q-number" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Сұрақ #1</span>
+                    <h2 id="quiz-question-text" class="mt-2 text-lg sm:text-2xl font-bold text-slate-900 leading-snug">
+                        Сұрақ мәтіні осында шығады
+                    </h2>
+                </div>
+
+                <!-- Options Container -->
+                <div id="quiz-options" class="space-y-3">
+                    <!-- 4 shuffled options injected by JS -->
+                </div>
+
+                <!-- Instant Feedback & Next Button -->
+                <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="quiz-feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm"></div>
+                        <div>
+                            <div id="quiz-feedback-title" class="font-bold text-sm"></div>
+                            <div id="quiz-feedback-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed"></div>
+                        </div>
+                    </div>
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="w-full sm:w-auto shrink-0 px-6 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors shadow-sm">
+                        Келесі сұрақ →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: RESULTS SCREEN -->
+        <section id="view-results" class="hidden fade-in max-w-3xl mx-auto space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-sm text-center">
+                <div id="result-emoji" class="w-16 h-16 rounded-2xl bg-emerald-50 text-3xl flex items-center justify-center mx-auto mb-4">
+                    🎉
+                </div>
+                <span id="result-variant-label" class="text-xs font-bold uppercase tracking-wider text-brand-600">1-нұсқа нәтижесі</span>
+                <h2 id="result-message" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    Керемет нәтиже!
+                </h2>
+                <p id="result-subtext" class="mt-2 text-sm sm:text-base text-slate-500">
+                    Емтиханға дайындығыңыз өте жақсы деңгейде.
+                </p>
+
+                <!-- Score Stats -->
+                <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-md mx-auto">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                        <div id="result-score" class="text-2xl sm:text-3xl font-extrabold text-slate-900">10 / 10</div>
+                        <div class="text-xs text-slate-500 mt-1">Жиналған балл</div>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                        <div id="result-percent" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">100%</div>
+                        <div class="text-xs text-emerald-700/80 mt-1">Көрсеткіш</div>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 bg-indigo-50 rounded-2xl p-4 border border-indigo-100">
+                        <div id="result-best" class="text-2xl sm:text-3xl font-extrabold text-brand-700">10 / 10</div>
+                        <div class="text-xs text-brand-700/80 mt-1">Үздік нәтиже</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button onclick="retryVariant()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-100 text-slate-800 text-sm font-semibold hover:bg-slate-200 transition-colors">
+                        Қайта тапсыру
+                    </button>
+                    <button id="next-variant-btn" onclick="goToNextVariant()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors shadow-sm">
+                        Келесі нұсқа →
+                    </button>
+                    <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-semibold hover:bg-slate-50 transition-colors">
+                        Басты бетке
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mistakes Review List -->
+            <div id="mistakes-container" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    Қате кеткен сұрақтарды талдау
+                </h3>
+                <div id="mistakes-list" class="space-y-4">
+                    <!-- Mistake items injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: FLASHCARD MODE -->
+        <section id="view-flashcard" class="hidden fade-in max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="flash-variant-badge" class="px-3 py-1 rounded-lg bg-brand-50 text-brand-700 text-xs font-bold">
+                        1-нұсқа • Жаттау
+                    </span>
+                    <span id="flash-counter" class="text-sm font-semibold text-slate-600">1 / 10</span>
+                </div>
+                <span id="flash-learned-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                    Жатталды: 0 / 10
+                </span>
+            </div>
+
+            <!-- Flashcard Progress Bar -->
+            <div class="w-full h-2 bg-slate-200/70 rounded-full overflow-hidden mb-6">
+                <div id="flash-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="perspective-1000 w-full min-h-[300px] sm:min-h-[340px] cursor-pointer" onclick="flipFlashcard()">
+                <div id="flashcard-inner" class="card-inner relative w-full min-h-[300px] sm:min-h-[340px]">
+                    <!-- Front (Question) -->
+                    <div class="card-face absolute inset-0 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span id="flash-q-num" class="text-xs font-bold uppercase tracking-wider text-brand-600">Сұрақ #1</span>
+                            <span class="text-xs text-slate-400 font-medium">Жауабын көру үшін басыңыз</span>
+                        </div>
+                        <h2 id="flash-question-text" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug text-center my-6">
+                            Сұрақ мәтіні
+                        </h2>
+                        <div class="text-center">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 bg-brand-50 px-4 py-2 rounded-full">
+                                ↻ Жауабын көрсету
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Back (Answer) -->
+                    <div class="card-face card-back absolute inset-0 bg-indigo-950 text-white rounded-3xl p-6 sm:p-10 shadow-md flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Дұрыс жауап</span>
+                            <span class="text-xs text-indigo-300/80 font-medium">Сұраққа оралу үшін басыңыз</span>
+                        </div>
+                        <p id="flash-answer-text" class="text-base sm:text-xl font-medium text-white leading-relaxed text-center my-6">
+                            Жауап мәтіні
+                        </p>
+                        <div class="text-center">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-200 bg-white/10 px-4 py-2 rounded-full">
+                                ↻ Сұрақты көру
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcard Controls -->
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <button onclick="prevFlashcard()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition-colors">
+                    ← Алдыңғы
+                </button>
+                
+                <button id="flash-mark-btn" onclick="toggleLearnedCurrent()" class="w-full sm:w-auto flex-1 px-6 py-3.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm">
+                    ✓ Жаттадым деп белгілеу
+                </button>
+
+                <button onclick="nextFlashcard()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">
+                    Келесі →
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200/60 mt-8 space-y-2">
+        <div>Әлеуметтану емтиханына дайындық платформасы • 120 сұрақ, 12 нұсқа</div>
+        <div class="text-[11px] font-medium text-slate-400/80 tracking-wide select-none">
+            site by Aidan's boyfriend ❤️
+        </div>
+    </footer>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-xl border border-slate-100">
+            <h3 class="text-lg font-bold text-slate-900">Прогрессті тазалау керек пе?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Барлық сақталған тест нәтижелері мен жатталған флэш-карта белгілері өшіріледі.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition-colors">
+                    Бас тарту
+                </button>
+                <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors">
+                    Тазалау
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Exact 120-question Sociology database
+        // Bilingual question bank from the supplied exam document
+        const QUESTION_BANK = [{"id":1,"q_kk":"Әлеуметтану ғылымы нені жүйелі түрде зерттейді?","q_ru":"Что систематически изучает социология?","a_kk":"Әлеуметтік топтарды, өзара әрекеттесу формаларын және тұтас қоғамды жүйелі түрде зерттеуді","a_ru":"Систематическое изучение социальных групп, форм взаимодействия и общества в целом."},{"id":2,"q_kk":"Қоғамның негізгі фундаменталды белгілерінің бірі қайсысы?","q_ru":"Какой из признаков является одним из основных фундаментальных признаков общества?","a_kk":"Экономикалық, мәдени және саяси байланыстардың тұрақты жүйесінің болуы","a_ru":"Наличие устойчивой системы экономических, культурных и политических связей."},{"id":3,"q_kk":"Әлеуметтану ең алдымен нені зерттеуге бағытталған?","q_ru":"На изучение чего прежде всего направлена социология?","a_kk":"Адамдар мен топтардың өзара әрекеттесуін және оны реттейтін мінез-құлық ережелерін","a_ru":"Взаимодействия людей и групп, а также регулирующих его норм поведения."},{"id":4,"q_kk":"Әлеуметтануда өзара әрекеттесу үлгілерін зерттеу не үшін маңызды?","q_ru":"Почему изучение моделей взаимодействия важно в социологии?","a_kk":"Әлеуметтік мінез-құлықтың қалай қалыптасып, өзгеретінін терең түсіну үшін","a_ru":"Для глубокого понимания того, как формируется и изменяется социальное поведение."},{"id":5,"q_kk":"Әлеуметтанудың пәні нені зерттеуге бағытталған?","q_ru":"На изучение чего направлен предмет социологии?","a_kk":"Әлеуметтік құрылымдар мен өзара әрекеттердің мінез-құлықты қалыптастыру механизмдерін","a_ru":"Механизмов формирования поведения под влиянием социальных структур и взаимодействий."},{"id":6,"q_kk":"Әлеуметтануды ғылым ретінде сипаттайтын негізгі белгі қайсысы?","q_ru":"Какой основной признак характеризует социологию как науку?","a_kk":"Әлеуметтік құбылыстарды эмпирикалық деректерге сүйене отырып жүйелі талдауы","a_ru":"Систематический анализ социальных явлений на основе эмпирических данных."},{"id":7,"q_kk":"Әлеуметтанудың басқа қоғамдық және гуманитарлық ғылымдардан басты айырмашылығы неде?","q_ru":"В чём заключается главное отличие социологии от других общественных и гуманитарных наук?","a_kk":"Әлеуметтік құбылыстарды жүйелі түрде қоғамдық (макро және микро) деңгейде талдауы","a_ru":"Систематический анализ социальных явлений на общественном (макро- и микро-) уровнях."},{"id":8,"q_kk":"«Әлеуметтік құрылым» ұғымы нені білдіреді?","q_ru":"Что означает понятие «социальная структура»?","a_kk":"Қоғамдағы әлеуметтік рөлдер, статус пен институттардың тұрақты жүйесін","a_ru":"Устойчивая система социальных ролей, статусов и институтов в обществе."},{"id":9,"q_kk":"Ибн Халдунның мемлекеттің қалыптасуы туралы теориясында «асабия» ('asabiyyah) ұғымы нені білдіреді?","q_ru":"Что означает понятие «асабия» (асабийя) в теории формирования государства Ибн Хальдуна?","a_kk":"Топтық ынтымақтастық пен әлеуметтік ұйымшылдық (сплоченность) сезімін","a_ru":"Чувство групповой солидарности и социальной сплочённости."},{"id":10,"q_kk":"Огюст Конттың «үш сатылы заңына» сәйкес, 1300 жылға дейінгі кезеңді қамтитын және әлемдік құбылыстарды «тылсым күштер мен діни тұлғалар» арқылы түсіндіретін кезең қалай аталады?","q_ru":"Как называется период, охватывающий время до 1300 года и объясняющий мировые явления через «сверхъестественные силы и религиозных деятелей», согласно «закону трёх стадий» Огюста Конта?","a_kk":"Теологиялық кезең","a_ru":"Теологическая стадия."},{"id":11,"q_kk":"Эмиль Дюркгейм «Әлеуметтану әдісінің ережелері» еңбегінде әлеуметтік фактілерді қандай екі негізгі типке бөлді?","q_ru":"На какие два основных типа Эмиль Дюркгейм разделил социальные факты в труде «Правила социологического метода»?","a_kk":"Материалдық және материалдық емес фактілерге","a_ru":"На материальные и нематериальные факты."},{"id":12,"q_kk":"Людвиг Фейербахтың дін туралы көзқарасының сущностьсы неде болды (бұл көзқарас кейіннен Карл Маркске зор әсер етті)?","q_ru":"В чём заключалась сущность взглядов Людвига Фейербаха на религию, оказавших впоследствии значительное влияние на Карла Маркса?","a_kk":"Құдай дегеніміз — адамдардың өз бойындағы қасиеттерін тылсым күшке проекциялауы","a_ru":"Бог — это проекция человеческих собственных качеств на сверхъестественную силу."},{"id":13,"q_kk":"Макс Вебер өзінің заманындағы марксистерді қандай көзқарастары үшін сынға алды?","q_ru":"За какие взгляды Макс Вебер критиковал марксистов своего времени?","a_kk":"Олардың экономикалық детерминистер болғандығы үшін","a_ru":"За то, что они придерживались экономического детерминизма."},{"id":14,"q_kk":"Ерте кезеңдегі британдық әлеуметтанушылар (амелиористер) қоғамдық мәселелердің (мысалы, кедейліктің) себебін қайдан іздеді?","q_ru":"В чём ранние британские социологи (амелиористы) искали причины общественных проблем, например бедности?","a_kk":"Индивидтердің надандық, маскүнемдік сияқты жеке кемшіліктерінен","a_ru":"В личных недостатках индивидов, таких как невежество и алкоголизм."},{"id":15,"q_kk":"Герберт Спенсер қоғамдық өмірдегі табиғи сұрыпталу процесіне кедергі келтірмеу үшін неге қарсы болды?","q_ru":"Против чего выступал Герберт Спенсер, чтобы не препятствовать процессу естественного отбора в общественной жизни?","a_kk":"Әлеуметтік реформалар мен мемлекеттің әлсіздерге көмектесуіне","a_ru":"Против социальных реформ и оказания государством помощи слабым."},{"id":16,"q_kk":"Ирвинг Цейтлиннің талдауы бойынша, классикалық француз әлеуметтануының қалыптасуына қандай интеллектуалды ағымға қарсы реакция қатты әсер етті?","q_ru":"Какая интеллектуальная тенденция, согласно анализу Ирвинга Цейтлина, оказала значительное влияние на формирование классической французской социологии в качестве реакции на неё?","a_kk":"Ағартушылыққа (және Француз революциясына)","a_ru":"Французская революция)."},{"id":17,"q_kk":"Себеп-салдар гипотезаларын сынау мақсатымен тәуелсіз айнымалыларды басқару және манипуляциялау әдісі қалай аталады?","q_ru":"Как называется метод управления и манипулирования независимыми переменными с целью проверки причинно-следственных гипотез?","a_kk":"Эксперимент әдісі","a_ru":"Метод эксперимента."},{"id":18,"q_kk":"Кез келген құжаттық мәтінді жүйелі және сандық (количественный) түрде зерттеу әдісі қалай аталады?","q_ru":"Как называется метод систематического и количественного изучения любых документальных текстов?","a_kk":"Контент-талдау әдісі","a_ru":"Метод контент-анализа."},{"id":19,"q_kk":"Салыстырмалы түрде көп адамға стандартталған сұрақтарды қоюды көздейтін социологиялық зерттеу әдісі қалай аталады?","q_ru":"Как называется метод социологического исследования, предполагающий задавание стандартизированных вопросов сравнительно большому числу людей?","a_kk":"Сауалнама (Анкеталау) әдісі","a_ru":"Метод анкетирования (опроса)."},{"id":20,"q_kk":"Екі немесе бірнеше айнымалы шаманың арасындағы эмпирикалық қатынас пен бірлескен жүйелі өзгерісі қалай аталады?","q_ru":"Как называется эмпирически наблюдаемая взаимосвязь и совместное систематическое изменение двух или нескольких переменных?","a_kk":"Корреляция ұғымы","a_ru":"Понятие корреляции."},{"id":21,"q_kk":"Эмпирикалық түрде бақыланған заңдылықтарға қатысты теория түзу (деректерден теорияға көтерілу) процесін қалай атаймыз?","q_ru":"Как называется процесс построения теории на основе эмпирически наблюдаемых закономерностей (переход от данных к теории)?","a_kk":"Индукция логикалық талдау процесі","a_ru":"Процесс логического анализа — индукция."},{"id":22,"q_kk":"Айнымалы шамалардың уақыт өте өзгеру процесін қалай атаймыз?","q_ru":"Как называется процесс изменения переменных с течением времени?","a_kk":"Тенденция (Өзгеріс динамикасының тренді)","a_ru":"Тенденция (тренд динамики изменений)."},{"id":23,"q_kk":"Теориядан алынған болжамдарды сынау арқылы теориядан дерекке көшу процесі қалай аталады?","q_ru":"Как называется процесс перехода от теории к данным посредством проверки выведенных из теории предположений?","a_kk":"Дедукция логикалық талдау әдісі","a_ru":"Метод логического анализа — дедукция."},{"id":24,"q_kk":"Әлеуметтану пәнінің нақты тұжырымдамасын жасап, кейін оны эмпирикалық жолмен тексерген француз ғалымы:","q_ru":"Какой французский учёный разработал конкретную концепцию предмета социологии, а затем проверил её эмпирическим путём?","a_kk":"Э. Дюркгейм (Ғылыми социологияның негізін қалаушы француз ғалымы)","a_ru":"Дюркгейм (французский учёный, основоположник научной социологии)."},{"id":25,"q_kk":"Әлеуметтік теңсіздіктің ұрпақтан ұрпаққа берілетін және қоғамдық құрылымда бекітілген жүйесі қалай аталады?","q_ru":"Как называется система социального неравенства, передающаяся из поколения в поколение и закреплённая в общественной структуре?","a_kk":"Әлеуметтік стратификация жүйесі","a_ru":"Система социальной стратификации."},{"id":26,"q_kk":"Жеке тұлғаның немесе топтың әлеуметтік сатымен жоғары немесе төмен ауысуы қалай аталады?","q_ru":"Как называется перемещение личности или группы вверх или вниз по социальной лестнице?","a_kk":"Вертикалды мобильділік процесі","a_ru":"Процесс вертикальной мобильности."},{"id":27,"q_kk":"Макс Вебердің пікірінше, әлеуметтік стратификацияның негізгі үш өлшемі қандай?","q_ru":"Какие три основных измерения социальной стратификации выделял Макс Вебер?","a_kk":"Байлық, бедел және билік көрсеткіштері","a_ru":"Показатели богатства, престижа и власти."},{"id":28,"q_kk":"Туа біткен мәртебеге негізделген және әлеуметтік мобильділікке қатаң шектеу қоятын стратификация жүйесі:","q_ru":"Какая система стратификации основана на приписанном статусе и устанавливает строгие ограничения социальной мобильности?","a_kk":"Касталық жүйе (Жабық стратификация формасы)","a_ru":"Кастовая система (закрытая форма стратификации)."},{"id":29,"q_kk":"Карл Маркстың теориясы бойынша қоғам негізгі қандай екі тапқа бөлінеді?","q_ru":"На какие два основных класса, согласно теории Карла Маркса, делится общество?","a_kk":"Буржуазия және пролетариат таптарына","a_ru":"На классы буржуазии и пролетариата."},{"id":30,"q_kk":"«Абсолютті кедейлік» дегеніміз не?","q_ru":"Что такое «абсолютная бедность»?","a_kk":"Адамның өмір сүруге қажетті минималды қажеттіліктерін өтей алмауы","a_ru":"Неспособность человека удовлетворить минимальные потребности, необходимые для выживания."},{"id":31,"q_kk":"Қазіргі қоғамдардағы стратификацияның «ашық жүйесіне» тән сипаттама:","q_ru":"Какая характеристика присуща «открытой системе» стратификации в современных обществах?","a_kk":"Мәртебе көбінесе жеке жетістіктерге негізделеді","a_ru":"Статус преимущественно основывается на личных достижениях."},{"id":32,"q_kk":"«Құрылымдық мобильділік» неден туындайды?","q_ru":"Чем обусловлена «структурная мобильность»?","a_kk":"Қоғамның экономикалық құрылымындағы ауқымды өзгерістерден","a_ru":"Масштабными изменениями в экономической структуре общества."},{"id":33,"q_kk":"Ч. Коулидің «Мен» тұжырымдамасы теориясы қай әлеуметтанулық бағытқа жатады?","q_ru":"Кули?","a_kk":"Символдық интеракционизм мектебіне","a_ru":"К школе символического интеракционизма."},{"id":34,"q_kk":"Ч. Коули бойынша «өзін-өзі бағалау» ұғымына берілген анықтаманы көрсетіңіз:","q_ru":"Кули.","a_kk":"Әрбір адамның өзін жеке тұлға ретінде тануы және қоғамдағы орнына қарай кім екенін топшылауы","a_ru":"Осознание каждым человеком себя как личности и представление о том, кем он является в зависимости от своего положения в обществе."},{"id":35,"q_kk":"Дж. Г. Мидтің көзқарасында «рөлді қабылдау» процесі қай кезеңде және қалай басталады?","q_ru":"Мида, начинается процесс «принятия роли»?","a_kk":"Бала кезде, отбасындағы ата-ананың көзқарасы мен күтулерін түсіну арқылы","a_ru":"В детстве, через понимание взглядов и ожиданий родителей в семье."},{"id":36,"q_kk":"Әлеуметтену агенттерінің жеке тұлға үшін атқаратын негізгі қызметі қандай?","q_ru":"Какова основная функция агентов социализации для личности?","a_kk":"Әлеуметтік нормаларды үйренуге көмектесу және мінез-құлыққа әсер ету","a_ru":"Помогать усваивать социальные нормы и влиять на поведение."},{"id":37,"q_kk":"Т. Парсонс пен Э. Шилздің тұжырымдамасы бойынша «тұлға» дегеніміз не?","q_ru":"Шилза?","a_kk":"Жеке актордың бағдары мен мотивациясының ұйымдастырылған жүйесі","a_ru":"Организованная система ориентаций и мотиваций индивидуального актора."},{"id":38,"q_kk":"Ф. Гегельдің ұстанымы бойынша, адам өзіне деген сенімділікті мойындаудың қай түрі арқылы иеленеді?","q_ru":"Гегеля, человек обретает уверенность в себе через признание?","a_kk":"Сүйіспеншілік және эмоциялық қажеттіліктерді қамтамасыз ету арқылы","a_ru":"Через любовь и удовлетворение эмоциональных потребностей."},{"id":39,"q_kk":"А. Хоннеттің тұжырымдамасы бойынша, адамдардың тиісті дәрежеде мойындалмау жағдайында туындайтын салдарды атаңыз:","q_ru":"Хоннета.","a_kk":"Қадірсіздік және тұлғалық бірегейлікке нұқсан келуі","a_ru":"Унижение достоинства и ущерб личностной идентичности."},{"id":40,"q_kk":"Дж. Г. Мидтің тұжырымдамасы бойынша, адамның «Өзіндік мәні» (Self) қалай қалыптасады?","q_ru":"Мида?","a_kk":"Әлеуметтік тәжірибе мен әлеуметтік процестерге қатысу барысында","a_ru":"В процессе социального опыта и участия в социальных процессах."},{"id":41,"q_kk":"Белгілі бір қоғамның наразылығын тудыратын не тіпті жазалауға әкеп соқтыратын, нормаға қарсы іс-әрекет:","q_ru":"Как называется действие, противоречащее нормам и вызывающее неодобрение определённого общества или даже влекущее за собой наказание?","a_kk":"Девианттылық (Девиантты мінез-құлық)","a_ru":"Девиантность (девиантное поведение)."},{"id":42,"q_kk":"Суицид, аномия, девианттылықты тереңдетіп зерттеген француз әлеуметтанушысы:","q_ru":"Какой французский социолог углублённо исследовал самоубийство, аномию и девиантность?","a_kk":"Эмиль Дюркгейм","a_ru":"Дюркгейм."},{"id":43,"q_kk":"Мертонның девианттылықтың шиеленіс теориясы бойынша:","q_ru":"Мертона?","a_kk":"Мақұлданған мақсат–тәсіл сәйкессіздігі","a_ru":"Несоответствие между одобряемыми целями и средствами их достижения."},{"id":44,"q_kk":"Қоғамның нормалары айқындығының жоғалуы немесе қолданыстан шығып қалуы қалай аталады?","q_ru":"Как называется утрата обществом ясности социальных норм или их выход из употребления?","a_kk":"Аномия","a_ru":"Аномия."},{"id":45,"q_kk":"Р. Дарендорф пайымдауынша, қоғамның екі түрлі жағы бар туралы позицияны ұстанып, әлеуметтану теориясын екіге бөліп қарастырған. Қандай?","q_ru":"На какие именно?","a_kk":"Конфликт және консенсус модельдеріне","a_ru":"На модели конфликта и консенсуса."},{"id":46,"q_kk":"Топ мүшелеріне қатысты алдын ала ұйғарылған, күмәнсіз, қарапайым идея қалай аталады?","q_ru":"Как называется заранее сформированное, устойчивое и упрощённое представление о членах определённой группы?","a_kk":"Стереотип (Стандартталған түсінік)","a_ru":"Стереотип (стандартизированное представление)."},{"id":47,"q_kk":"Қоғамдық теңсіздікті сақтау мақсатында, билік басындағылар қолданатын стратегия, бұл күш немесе қысым көрсету арқылы азшылық топты көпшіліктен айыру, оқшаулау қалай аталады?","q_ru":"Как называется стратегия, используемая представителями власти для сохранения общественного неравенства, при которой меньшинство отделяют и изолируют от большинства посредством силы или давления?","a_kk":"Сегрегация (Топтарды оқшаулау)","a_ru":"Сегрегация (изоляция групп)."},{"id":48,"q_kk":"«Индустриялы қоғамдағы топтар тартысы» (1959) конфликт теориясы жөнiндегi ең беделдi шығарманың авторы:","q_ru":"Кто является автором одного из наиболее авторитетных трудов по теории конфликта «Классовый конфликт в индустриальном обществе» (1959)?","a_kk":"Р. Дарендорф (Неміс социологы)","a_ru":"Дарендорф (немецкий социолог)."},{"id":49,"q_kk":"Bettie (2003) зерттеуіне сәйкес, табысы жоғары оқушылардың артықшылығы:","q_ru":"В чём, согласно исследованию Bettie (2003), заключается преимущество учащихся с высоким уровнем дохода?","a_kk":"Олар жақсы бағдарламалармен оқу орнына оңай түседі","a_ru":"Они легче поступают в учебные заведения с хорошими образовательными программами."},{"id":50,"q_kk":"Құрылымдық-функциялық теория бойынша білім беру жүйесінің қалыптасу себебі:","q_ru":"Какова причина формирования системы образования согласно структурно-функциональной теории?","a_kk":"Көпшіліктің талабын қанағаттандыру үшін","a_ru":"Для удовлетворения потребностей большинства."},{"id":51,"q_kk":"Конфликт теорияшыларының пікірінше мектептің функциясы:","q_ru":"Какова функция школы, согласно представителям конфликтной теории?","a_kk":"Қалыптасқан жағдайды нығайтып, әлеуметтік теңсіздікті сақтау","a_ru":"Укрепление существующего положения и сохранение социального неравенства."},{"id":52,"q_kk":"Құрылымдық-функциялық көзқарас бойынша мектеп қоғамға қалай әсер етеді?","q_ru":"Как школа влияет на общество с точки зрения структурно-функционального подхода?","a_kk":"Қоғамның үздіксіз тіршілігі үшін қажетті дағдыларды береді","a_ru":"Предоставляет навыки, необходимые для непрерывного функционирования общества."},{"id":53,"q_kk":"«Креденциализм» дегеніміз не?","q_ru":"Что такое «креденциализм» (credentialism)?","a_kk":"Айрықша куәлік немесе диплом негізінде адамды біреуден жоғары санау","a_ru":"Признание одного человека выше другого на основании наличия определённого удостоверения или диплома."},{"id":54,"q_kk":"«Мәдени капитал» дегеніміз не?","q_ru":"Что такое «культурный капитал»?","a_kk":"Үйде бар білім мен мәдениет жиынтығы: музыка, өнер, кітаптар","a_ru":"Совокупность знаний и культурных ресурсов, имеющихся в семье: музыка, искусство, книги."},{"id":55,"q_kk":"Gamoran және Hallinan зерттеулеріне сәйкес, мектептер әрекеті:","q_ru":"Как, согласно исследованиям Gamoran и Hallinan, изменилось поведение школ?","a_kk":"Колледжге түспейтін оқушыларға да академиялық талап қоя бастады","a_ru":"Они начали предъявлять академические требования даже к учащимся, которые не планируют поступать в колледж."},{"id":56,"q_kk":"Мектеп таңдауды қолдаушылардың пікірінше, мектептер қалай бәсекелесуі тиіс?","q_ru":"Как, по мнению сторонников выбора школы, должны конкурировать учебные заведения?","a_kk":"Олар оқушыларды сапалы оқыту мен білім беру үшін бәсекеге түсуі керек","a_ru":"Они должны конкурировать между собой за предоставление качественного обучения и образования учащимся."},{"id":57,"q_kk":"Мәдениеттің негізгі элементтеріне не жатады?","q_ru":"Что относится к основным элементам культуры?","a_kk":"Тіл, қоғамдық құндылықтар, әлеуметтік нормалар мен дәстүрлер","a_ru":"Язык, общественные ценности, социальные нормы и традиции."},{"id":58,"q_kk":"Әлеуметтануда «құндылықтар» ұғымы қалай анықталады?","q_ru":"Как в социологии определяется понятие «ценности»?","a_kk":"Қоғамдағы жақсы мен жаман, дұрыс пен бұрыс туралы ортақ идеялар мен стандарттар","a_ru":"Общие представления и стандарты общества о добре и зле, правильном и неправильном."},{"id":59,"q_kk":"Күнделікті өмірдегі әдеттегі іс-әрекеттерді реттейтін, бірақ бұзылуы қоғамда қатаң айыптауды тудырмайтын нормалар қалай аталады?","q_ru":"Как называются нормы, регулирующие повседневные привычные действия, нарушение которых не вызывает строгого общественного осуждения?","a_kk":"Әдет-ғұрыптар (Қалыптасқан дәстүрлі мінез-құлық ережелері)","a_ru":"Обычаи (сложившиеся традиционные правила поведения)."},{"id":60,"q_kk":"Қоғамның әл-ауқаты үшін өте маңызды деп саналатын және бұзылуы күшті эмоционалдық реакция тудыратын нормалар түрі:","q_ru":"Какой тип норм считается особенно важным для благополучия общества, а их нарушение вызывает сильную эмоциональную реакцию?","a_kk":"Моральдық нормалар (Адамгершілік пен моральдық талаптар)","a_ru":"Моральные нормы (нравственные и моральные требования)."},{"id":61,"q_kk":"Әлеуметтік нормалардың басты қызметі:","q_ru":"Какова основная функция социальных норм?","a_kk":"Мінез-құлықты реттеу және қоғамдық тәртіпті сақтау","a_ru":"Регулирование поведения и поддержание общественного порядка."},{"id":62,"q_kk":"Менталитет ұғымы нені білдіреді?","q_ru":"Что означает понятие «менталитет»?","a_kk":"Қоғамға тән тұрақты ойлау және дүниені қабылдау тәсілі","a_ru":"Устойчивая, характерная для общества форма мышления и восприятия мира."},{"id":63,"q_kk":"Жаһандану жағдайында мәдениетке тән үрдіс:","q_ru":"Какой процесс характерен для культуры в условиях глобализации?","a_kk":"Мәдени алмасу, өзара өну және гибридтену процестері","a_ru":"Процессы культурного обмена, взаимопроникновения и гибридизации."},{"id":64,"q_kk":"Мәдениеттің қоғамдағы тұлға менталитетін қалыптастырудағы рөлі қандай?","q_ru":"Какова роль культуры в формировании менталитета личности в обществе?","a_kk":"Мәдениет адамдарға өмір сүрудің дайын «жобасын» және әлемді қабылдау призмасын ұсынады","a_ru":"Культура предлагает людям готовую «модель» жизни и призму восприятия окружающего мира."},{"id":65,"q_kk":"Нәсілдік формациялардың конструкционистік теориясының негізін қалаған ғалымдар:","q_ru":"Какие учёные заложили основы конструкционистской теории расовых формаций?","a_kk":"М. Оми және Х. Уинант (Расалық формация теориясының негізін қалаған ғалымдар)","a_ru":"Уинант (учёные, основавшие теорию расовых формаций)."},{"id":66,"q_kk":"«Қара нәсіл, ақ бетперде» (Black Skin, White Masks) кітабының авторы:","q_ru":"Кто является автором книги «Чёрная кожа, белые маски» (Black Skin, White Masks)?","a_kk":"Франц Фанон (Колониализм мен нәсілшілдіктің психологиялық салдарының авторы)","a_ru":"Фанон (автор исследований о психологических последствиях колониализма и расизма)."},{"id":67,"q_kk":"Ричард Дельгадо мен Жан Стефансис бойынша, нәсілшілдіктің қоғамдағы ең басты сипаты:","q_ru":"Какова, согласно Ричарду Дельгадо и Жану Стефансису, главная характеристика расизма в обществе?","a_kk":"Ол қоғамның қалыпты, күнделікті және үйреншікті жұмыс істеу тәртібі","a_ru":"Он является частью нормального, повседневного и привычного порядка функционирования общества."},{"id":68,"q_kk":"Майкл Оми мен Ховард Уинанның анықтамасы бойынша, «нәсіл» дегеніміз:","q_ru":"Согласно определению Майкла Оми и Ховарда Уинанта, «раса» — это:","a_kk":"Тарихтың ұзақ кезеңінде динамикалық, үнемі өзгеретін құрылым","a_ru":"Динамичная, постоянно изменяющаяся структура, формирующаяся на протяжении длительного исторического периода"},{"id":69,"q_kk":"Мартин Марджердің (2003) анықтамасы бойынша, этностық топты біріктіретін негізгі элементтер:","q_ru":"Согласно определению Мартина Марджера (2003), основными элементами, объединяющими этническую группу, являются:","a_kk":"Тіл мен дін сияқты ортақ мәдениеттің маңызды элементтері","a_ru":"Важные элементы общей культуры, такие как язык и религия"},{"id":70,"q_kk":"Әлеуметтанулық тұрғыдан «ассимиляция» ұғымына берілген анықтама:","q_ru":"Определение понятия «ассимиляция» с социологической точки зрения:","a_kk":"Азшылық топ мүшелерінің басым көпшілік мәдениетін меңгеруі нәтижесінде өзінің бірегей ерекшеліктерін жоғалтуы","a_ru":"Утрата членами группы меньшинства своих уникальных особенностей в результате усвоения культуры доминирующего большинства"},{"id":71,"q_kk":"«Азшылық топ» ұғымына қатысты қате тұжырымды табыңыз:","q_ru":"Найдите неверное утверждение, относящееся к понятию «группа меньшинства»:","a_kk":"Азшылық топтар тек нәсілдік емес, жыныстық, діни, т.б. белгілермен де қалыптасады","a_ru":"Группы меньшинств формируются не только по расовым, но и по половым, религиозным и другим признакам"},{"id":72,"q_kk":"Чарльз Тиллидің (1998) тұжырымдамасына сәйкес, артықшылықтары бар топтар неліктен басқа топтардың үстемдік етуіне жол бермейді:","q_ru":"Согласно концепции Чарльза Тилли (1998), почему привилегированные группы не допускают доминирования других групп?","a_kk":"Өз билігі мен үстемдік мәртебесін сақтап қалу үшін","a_ru":"Чтобы сохранить собственную власть и господствующее положение"},{"id":73,"q_kk":"Құрылымдық-функциялық теория бойынша білім беру жүйесі не үшін құрылған:","q_ru":"Согласно структурно-функциональной теории, для чего создана система образования?","a_kk":"Қоғамның тұрақтылығын қамтамасыз етіп, көпшіліктің талабын қанағаттандыру үшін","a_ru":"Для обеспечения стабильности общества и удовлетворения потребностей большинства"},{"id":74,"q_kk":"Құрылымдық-функциялық көзқарас бойынша білім саласының негізгі функциялары қайсысы:","q_ru":"Каковы основные функции сферы образования с точки зрения структурно-функционального подхода?","a_kk":"Оқыту, әлеуметтендіру, іріктеу және әлеуметтік өзгерістерге ықпал ету","a_ru":"Обучение, социализация, отбор и содействие социальным изменениям"},{"id":75,"q_kk":"Қоғамда мектептің негізгі мақсаты қандай:","q_ru":"Какова основная цель школы в обществе?","a_kk":"Әр ұрпақтың қоғамға қажет білім мен дағдыларды меңгеруін қамтамасыз ету","a_ru":"Обеспечение усвоения каждым поколением знаний и навыков, необходимых обществу"},{"id":76,"q_kk":"Мектептің әлеуметтендірудегі негізгі рөлі қандай:","q_ru":"Какова основная роль школы в процессе социализации?","a_kk":"Қоғамдық тәртіпті, мәдени құндылықтарды және ережелерді ұстануды үйрету","a_ru":"Обучение соблюдению общественного порядка, культурных ценностей и социальных правил"},{"id":77,"q_kk":"Білім берудің «мәдениет құралы» ретіндегі рөлі нені білдіреді:","q_ru":"Что означает роль образования как «инструмента культуры»?","a_kk":"Басым мәдениеттің құндылықтары мен тарихын тарату","a_ru":"Распространение ценностей и истории доминирующей культуры"},{"id":78,"q_kk":"Конфликт теориясы бойынша білім адамның мәртебесін қалай айқындайды:","q_ru":"Согласно теории конфликта, каким образом образование определяет статус человека?","a_kk":"Оқу орны мен куәліктер арқылы әлеуметтік бағалау жүргізу арқылы","a_ru":"Посредством социальной оценки на основании учебного заведения и полученных документов об образовании"},{"id":79,"q_kk":"Креденциализм ұғымы нені білдіреді:","q_ru":"Что означает понятие «креденциализм»?","a_kk":"Куәлік пен диплом негізінде адамдарды жоғары немесе төмен бағалау","a_ru":"Оценивание людей как более или менее значимых на основании свидетельств и дипломов"},{"id":80,"q_kk":"Элиталық сабақтастықтың мәні неде:","q_ru":"В чём заключается сущность элитной преемственности?","a_kk":"Әлеуметтік артықшылықтардың білім арқылы ұрпақтан ұрпаққа берілуі","a_ru":"Передача социальных преимуществ из поколения в поколение посредством образования"},{"id":81,"q_kk":"Масс-медиа ең алдымен қандай әлеуметтік қызмет атқарады?","q_ru":"Какую социальную функцию прежде всего выполняют средства массовой информации?","a_kk":"Қоғамдық сананы қалыптастыру","a_ru":"Формирование общественного сознания"},{"id":82,"q_kk":"Қоғамды «макдональдтандыру» тұжырымдамасында масс-медианың рөлі қалай сипатталады?","q_ru":"Какова роль средств массовой информации в концепции «макдональдизации» общества?","a_kk":"Рационалдылық пен стандарттауды тарату механизмі","a_ru":"Механизм распространения рациональности и стандартизации"},{"id":83,"q_kk":"Технологияның қоғамға әсерін түсіндіруде Ритцер қай ұғымға ерекше мән береді?","q_ru":"Какому понятию Ритцер уделяет особое внимание при объяснении влияния технологий на общество?","a_kk":"Аномия (Нормативтік вакуум және ретсіздік күйі)","a_ru":"Аномия (состояние нормативного вакуума и отсутствия упорядоченности)"},{"id":84,"q_kk":"Масс-медианың символдық интеракционизм тұрғысынан негізгі ерекшелігі:","q_ru":"В чём заключается основная особенность средств массовой информации с точки зрения символического интеракционизма?","a_kk":"Мағыналар мен символдарды таратуы","a_ru":"Распространение значений и символов"},{"id":85,"q_kk":"Ғаламдық масс-медиа жүйелерінің дамуы қандай үдерісті күшейтеді?","q_ru":"Какой процесс усиливает развитие глобальных систем средств массовой информации?","a_kk":"Глобализацияны (Жаһандану процестерін)","a_ru":"Глобализацию (процессы всемирной интеграции)"},{"id":86,"q_kk":"Масс-медиа дегеніміз не?","q_ru":"Что такое масс-медиа?","a_kk":"Ақпаратты көпшілікке тарататын құралдар","a_ru":"Средства распространения информации среди широкой общественности"},{"id":87,"q_kk":"Масс-медианың қоғамдағы негізгі қызметі:","q_ru":"Какова основная функция масс-медиа в обществе?","a_kk":"Қоғамдық ақпарат тарату","a_ru":"Распространение общественной информации"},{"id":88,"q_kk":"Технология ұғымы нені білдіреді?","q_ru":"Что означает понятие «технология»?","a_kk":"Адамдар қолданатын техникалық құралдар мен әдістерді","a_ru":"Технические средства и методы, используемые людьми"},{"id":89,"q_kk":"Тауарлар мен қызметтерді өндіруге және таратуға байланысты барлық әлеуметтік құрылымдарды қамтитын жүйе:","q_ru":"Система, охватывающая все социальные структуры, связанные с производством и распределением товаров и услуг, — это:","a_kk":"Экономика (Экономикалық институт)","a_ru":"Экономика (экономический институт)"},{"id":90,"q_kk":"Көптеген байлық (жер, капитал және еңбек) жеке меншікте болатын, ашық нарықта саудаланатын және меншік иелерінің жеке пайдасы үшін қолданылатын экономикалық жүйе:","q_ru":"Экономическая система, в которой значительная часть богатства (земля, капитал и труд) находится в частной собственности, продаётся на открытом рынке и используется собственниками для получения личной прибыли, — это:","a_kk":"Капитализм (Нарықтық экономика жүйесі)","a_ru":"Капитализм (рыночная экономическая система)"},{"id":91,"q_kk":"Жоғары кәсіби даярлықты талап ететін, айтарлықтай жеке дербестігі қамсыздандырылған және қоғамның сеніміне ие мамандар:","q_ru":"Специалисты, обладающие высокой профессиональной подготовкой, значительной личной автономией и доверием общества, — это:","a_kk":"Кәсіпқой мамандар (Профессионалдар)","a_ru":"Профессионалы (специалисты-профессионалы)"},{"id":92,"q_kk":"Жұмысы жоқ, жұмыс істей алатын және жұмысты белсенді түрде іздеп жүрген адамдар:","q_ru":"Люди, не имеющие работы, способные работать и активно ищущие работу, — это:","a_kk":"Жұмыссыздар (Экономикалық активті халық)","a_ru":"Безработные (экономически активное население)"},{"id":93,"q_kk":"Тәуекелге бел буып жасалынатын экономикалық әрекет, тауарларды өндіру және сатудан, іс-шарадан, көрсетілген қызметтерден, істелген жұмыстардан жүйелі пайда алуға бағытталған дербес қызмет:","q_ru":"Самостоятельная деятельность, осуществляемая на свой риск и направленная на систематическое получение прибыли от производства и продажи товаров, проведения мероприятий, оказания услуг и выполнения работ, — это:","a_kk":"Кәсіпкерлік іс-әрекет (Бизнес қызметі)","a_ru":"Предпринимательская деятельность (бизнес-деятельность)"},{"id":94,"q_kk":"Еңбек әлеуметтануында қолданылатын негізгі категориялардың бірі:","q_ru":"Одна из основных категорий, используемых в социологии труда:","a_kk":"Еңбек бөлінісі (Дифференциация)","a_ru":"Разделение труда (дифференциация)"},{"id":95,"q_kk":"Еңбек әлеуметтануының тәжірибелік қызметі қандай мақсатты көздейді?","q_ru":"Какую цель преследует практическая функция социологии труда?","a_kk":"Еңбек қатынастарын жетілдіруге арналған ұсыныстар әзірлеу","a_ru":"Разработка рекомендаций, направленных на совершенствование трудовых отношений"},{"id":96,"q_kk":"Еңбек әлеуметтануының танымдық қызметі нені білдіреді?","q_ru":"Что означает познавательная функция социологии труда?","a_kk":"Еңбек саласындағы әлеуметтік үдерістерді ғылыми тұрғыда түсіндіру","a_ru":"Научное объяснение социальных процессов в сфере труда"},{"id":97,"q_kk":"Жасанды интеллект технологияларын белсенді дамыту және енгізу жағдайында «сандық теңсіздік» түсінігі нені білдіреді?","q_ru":"Что означает понятие «цифровое неравенство» в условиях активного развития и внедрения технологий искусственного интеллекта?","a_kk":"Әртүрлі әлеуметтік топтар мен аймақтардың сандық технологияларға және ЖИ мүмкіндіктеріне тең емес қолжетімділігі","a_ru":"Неравный доступ различных социальных групп и регионов к цифровым технологиям и возможностям искусственного интеллекта"},{"id":98,"q_kk":"Медициналық қызмет нарығының өзіндік қандай ерекшеліктері бар?","q_ru":"Какими специфическими особенностями обладает рынок медицинских услуг?","a_kk":"Тәуекел мен белгісіздік, сыртқы эффектілер, ақпаратты ассиметриялы қарастыру","a_ru":"Риск и неопределённость, внешние эффекты, асимметрия информации"},{"id":99,"q_kk":"Медициналық әлеуметтану тұрғысынан, денсаулық сақтау саласындағы медициналық қызмет нарығында тұрғындардың қажеттіліктерін қанағаттандыруда қандай ерекшелік байқалады?","q_ru":"С точки зрения медицинской социологии, какая особенность наблюдается при удовлетворении потребностей населения на рынке медицинских услуг в системе здравоохранения?","a_kk":"Тегін медициналық қызмет көлемі мен сапасына кепілдік береді","a_ru":"Гарантируется объём и качество бесплатных медицинских услуг"},{"id":100,"q_kk":"Жасанды интеллект (ЖИ) социология тұрғысынан заманауи еңбек нарығы мен жұмыспен қамту жүйесіне қалай әсер етеді?","q_ru":"Как искусственный интеллект (ИИ) с социологической точки зрения влияет на современный рынок труда и систему занятости?","a_kk":"Рутиналық процестерді автоматтандырады, мамандықтардың сипатын өзгертеді және жаңа дағдыларды меңгеруді талап етеді","a_ru":"Автоматизирует рутинные процессы, изменяет характер профессий и требует освоения новых навыков"},{"id":101,"q_kk":"Медицина әлеуметтануына сәйкес тұлғаның өмірлік циклы ағымында денсаулық жағдайына әсер ететін негізгі үш әсер қайсы?","q_ru":"Согласно медицинской социологии, какие три основных фактора влияют на состояние здоровья человека на протяжении его жизненного цикла?","a_kk":"Когортты (тарихи) әсер, нормативті оқиғалар, нормативтік емес оқиғалар","a_ru":"Когортные (исторические) воздействия, нормативные события, ненормативные события"},{"id":102,"q_kk":"Жұмысшыларға индустриалдық стресстің әсері көрсеткіштері қандай топтарға жіктеледі?","q_ru":"На какие группы показателей подразделяются последствия воздействия индустриального стресса на работников?","a_kk":"Науқастық, абсентеизм, өнімділік көрсеткіштері","a_ru":"Заболеваемость, абсентеизм, показатели производительности"},{"id":103,"q_kk":"Зерттеу нәтижелері бойынша дәрігердің тағайындауын толық орындайтын науқастардың үлесі қанша пайызды құрайды?","q_ru":"Какую долю в процентах составляют пациенты, полностью выполняющие назначения врача, согласно результатам исследований?","a_kk":"50–60% шамасында","a_ru":"Около 50–60%"},{"id":104,"q_kk":"D. Dodge мен W. Martin (1970) ұсынған әлеуметтік дезинтеграция теориясына сәйкес, популяциядағы әлеуметтік индукцияланған стресс қандай факторға кері пропорционал?","q_ru":"Мартином (1970), какому фактору обратно пропорционален социально обусловленный стресс в популяции?","a_kk":"Әлеуметтік қатынастардың беріктігі мен тұрақтылығына","a_ru":"Прочности и стабильности социальных отношений"},{"id":105,"q_kk":"Демография ғылымының зерттеу нысаны болып табылады...","q_ru":"Что является предметом изучения демографической науки?","a_kk":"Халықтың саны, өсімі және құрамы","a_ru":"Численность, рост и состав населения"},{"id":106,"q_kk":"Тұрғындардың бір географиялық орыннан екіншісіне ауысуы қалай аталады?","q_ru":"Как называется перемещение населения из одного географического места в другое?","a_kk":"Миграция (Аумақтық қоныс аудару процесі)","a_ru":"Миграция (процесс территориального перемещения населения)"},{"id":107,"q_kk":"Тұрғындардың басқа мемлекетке көшу үрдісі:","q_ru":"Как называется процесс переселения населения в другое государство?","a_kk":"Иммиграция (Сыртқы халықаралық миграция)","a_ru":"Иммиграция (внешняя международная миграция)"},{"id":108,"q_kk":"Урбанизацияның қоғам құрылымына тигізетін негізгі әсерлерінің бірі...","q_ru":"Одним из основных последствий урбанизации для социальной структуры общества является...","a_kk":"Әлеуметтік әркелкілік пен әлеуметтік өзара әрекеттің күрделенуі","a_ru":"Усиление социальной неоднородности и усложнение социальных взаимодействий"},{"id":109,"q_kk":"Қаланың сыртында қалыптасатын, жұмыс орнымен және сапалы қызметпен емес, тек тұрғынжаймен қамтамасыз ететін аудан:","q_ru":"Как называется район, формирующийся за пределами города и обеспечивающий жителей только жильём, но не рабочими местами и качественными услугами?","a_kk":"Субурбан (Пригородтық «спальный» аудан)","a_ru":"Субурбия (пригородный «спальный» район)"},{"id":110,"q_kk":"Әлеуметтану ғылымына «Урбанизация» түсінігін енгізген ғалымдар:","q_ru":"Какие учёные ввели понятие «урбанизация» в социологическую науку?","a_kk":"Р. Парк, Л. Вирт (Чикаго мектебінің өкілдері)","a_ru":"Вирт (представители Чикагской школы)"},{"id":111,"q_kk":"Әлеуметтік құрылымдардың немесе әлеуметтік-мәдени процестердің уақыт өте келе айтарлықтай түрленуі немесе қайта құрылымдануы...","q_ru":"Значительная трансформация или перестройка социальных структур либо социокультурных процессов с течением времени — это...","a_kk":"Әлеуметтік өзгерістер (Трансформациялар процесі)","a_ru":"Социальные изменения (процесс трансформации)"},{"id":112,"q_kk":"Белгілі деңгейде қоғамды өзгертуге ынталы, жануарлардың, азшылықтың және әйелдердің құқығы үшін күресушілер...","q_ru":"Люди, стремящиеся в определённой степени изменить общество и выступающие за права животных, меньшинств и женщин, относятся к...","a_kk":"Реформистік қозғалыстар (Заңды реформалар жақтастары)","a_ru":"Реформистским движениям (сторонники законодательных реформ)"},{"id":113,"q_kk":"Әлеуметтік өзгерістерді әлеуметтанулық тұрғыдан талдаудың басты ерекшелігі:","q_ru":"В чём заключается главная особенность социологического анализа социальных изменений?","a_kk":"Құрылымдар мен әлеуметтік әрекеттің өзара байланысын ашуы","a_ru":"В раскрытии взаимосвязи социальных структур и социального действия"},{"id":114,"q_kk":"Қай теория қоғамдағы тұрақтылық пен тепе-теңдікке назар аударады?","q_ru":"Какая теория уделяет основное внимание стабильности и равновесию в обществе?","a_kk":"Құрылымдық функционализм (Жүйелі тепе-теңдік теориясы)","a_ru":"Структурный функционализм (теория системного равновесия)"},{"id":115,"q_kk":"Қақтығыс теориясы әлеуметтік өзгерістерді қалай түсіндіреді?","q_ru":"Как теория конфликта объясняет социальные изменения?","a_kk":"Әлеуметтік топтар арасындағы күрес мен ресурстар бәсекесі арқылы","a_ru":"Через борьбу между социальными группами и конкуренцию за ресурсы"},{"id":116,"q_kk":"Пікір-таластардағы «әлеуметтік өзгерістің бағыты» мәселесі нені талқылайды?","q_ru":"Что обсуждается в дискуссиях по проблеме «направленности социальных изменений»?","a_kk":"Қоғам дамуының ілгерілеуші немесе кері сипатын талқылауды","a_ru":"Прогрессивный или регрессивный характер развития общества"},{"id":117,"q_kk":"Әлеуметтік өзгеріс дегеніміз не?","q_ru":"Что такое социальные изменения?","a_kk":"Қоғамдағы ұзақ мерзімді институционалдық өзгерістер","a_ru":"Долгосрочные институциональные изменения в обществе"},{"id":118,"q_kk":"Символдық интеракционизм нені зерттейді?","q_ru":"Что изучает символический интеракционизм?","a_kk":"Күнделікті өзара әрекеттегі мағыналарды, символдар мен мәндерді","a_ru":"Значения, символы и смыслы в повседневном взаимодействии"},{"id":119,"q_kk":"Әлеуметтік өзгерістердің бір себебі:","q_ru":"Одна из причин социальных изменений:","a_kk":"Технологиялық даму мен инновациялық прогресс","a_ru":"Технологическое развитие и инновационный прогресс"},{"id":120,"q_kk":"Қоғамдағы өзгерістер көбіне қандай салада байқалады?","q_ru":"В какой сфере чаще всего проявляются изменения в обществе?","a_kk":"Әлеуметтік институттарда (отбасы, білім, экономика, саясат)","a_ru":"В социальных институтах (семье, образовании, экономике, политике)"}];
+        function changeLanguage(lang) {
+            currentLanguage = lang === 'ru' ? 'ru' : 'kk';
+            QUESTIONS = QUESTION_BANK.map(item => ({
+                id: item.id,
+                q: currentLanguage === 'ru' ? item.q_ru : item.q_kk,
+                a: currentLanguage === 'ru' ? item.a_ru : item.a_kk
+            }));
+
+            if (typeof currentVariant !== 'undefined' && currentVariant) {
+                variantQuestions = QUESTIONS.slice((currentVariant - 1) * 10, currentVariant * 10);
+                const activeView = document.querySelector('section[id^="view-"]:not(.hidden)');
+                if (activeView && activeView.id === 'view-quiz' && typeof renderQuizQuestion === 'function') {
+                    renderQuizQuestion();
+                } else if (activeView && activeView.id === 'view-flashcard' && typeof renderFlashcard === 'function') {
+                    renderFlashcard();
+                } else if (activeView && activeView.id === 'view-results' && typeof renderResults === 'function') {
+                    renderResults();
+                }
+                if (typeof mistakes !== 'undefined' && Array.isArray(mistakes)) {
+                    mistakes = mistakes.map(m => {
+                        const item = QUESTIONS.find(q => q.id === m.id);
+                        return item ? { ...m, q: item.q, correctAnswer: item.a } : m;
+                    });
+                }
+            }
+        }
+
+        let currentLanguage = 'kk';
+        let QUESTIONS = QUESTION_BANK.map(item => ({ id: item.id, q: item.q_kk, a: item.a_kk }));
+
+        const VARIANT_TOPICS = [
+            "Әлеуметтануға кіріспе",
+            "Әлеуметтану тарихы мен әдістері",
+            "Зерттеу әдістері және стратификация",
+            "Стратификация және тұлға",
+            "Тұлға, әлеуметтену және девиация",
+            "Қақтығыс және білім әлеуметтануы",
+            "Мәдениет және нәсілдік қатынастар",
+            "Этнос, білім және мектеп",
+            "Білім беру және масс-медиа",
+            "Экономика және еңбек әлеуметтануы",
+            "Медицина және демография",
+            "Урбанизация және әлеуметтік өзгерістер"
+        ];
+
+        // LocalStorage Keys
+        const STORAGE_KEY_SCORES = 'soc_kz_variant_scores_v1';
+        const STORAGE_KEY_LEARNED = 'soc_kz_learned_q_v1';
+
+        // App State
+        let currentMode = 'quiz'; // 'quiz' or 'flashcard'
+        let currentVariant = 1;
+        let variantQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let isAnswered = false;
+        let mistakes = [];
+
+        // Safe LocalStorage Helpers
+        function getSavedScores() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_SCORES)) || {};
+            } catch {
+                return {};
+            }
+        }
+        function saveScore(variantNum, newScore) {
+            const scores = getSavedScores();
+            if (scores[variantNum] === undefined || newScore > scores[variantNum]) {
+                scores[variantNum] = newScore;
+                try { localStorage.setItem(STORAGE_KEY_SCORES, JSON.stringify(scores)); } catch {}
+            }
+        }
+        function getLearnedSet() {
+            try {
+                return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_LEARNED)) || []);
+            } catch {
+                return new Set();
+            }
+        }
+        function saveLearnedSet(set) {
+            try { localStorage.setItem(STORAGE_KEY_LEARNED, JSON.stringify(Array.from(set))); } catch {}
+        }
+
+        // Utility: Shuffle array
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // View Switcher
+        function showView(viewId) {
+            ['view-home', 'view-quiz', 'view-results', 'view-flashcard'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            const target = document.getElementById(viewId);
+            target.classList.remove('hidden');
+            target.classList.remove('fade-in');
+            void target.offsetWidth; // trigger reflow
+            target.classList.add('fade-in');
+
+            const homeBtn = document.getElementById('header-home-btn');
+            homeBtn.classList.toggle('hidden', viewId === 'view-home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            renderDashboard();
+            showView('view-home');
+        }
+
+        // Mode Toggle
+        function setMode(mode) {
+            currentMode = mode;
+            const quizBtn = document.getElementById('mode-quiz-btn');
+            const flashBtn = document.getElementById('mode-flash-btn');
+            const badge = document.getElementById('mode-badge');
+
+            if (mode === 'quiz') {
+                quizBtn.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-brand-700 shadow-sm";
+                flashBtn.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                badge.textContent = "Қазіргі режим: Тест (4 жауаптан)";
+                badge.className = "text-xs font-medium px-3 py-1 rounded-full bg-indigo-50 text-indigo-700";
+            } else {
+                flashBtn.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-700 shadow-sm";
+                quizBtn.className = "flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                badge.textContent = "Қазіргі режим: Жаттау / Флэш-карта";
+                badge.className = "text-xs font-medium px-3 py-1 rounded-full bg-emerald-50 text-emerald-700";
+            }
+            renderDashboard();
+        }
+
+        // Render Dashboard & 12 Variant Cards
+        function renderDashboard() {
+            const scores = getSavedScores();
+            const learnedSet = getLearnedSet();
+            const grid = document.getElementById('variants-grid');
+            grid.innerHTML = '';
+
+            let completedCount = 0;
+            let totalBestScore = 0;
+
+            for (let v = 1; v <= 12; v++) {
+                const startQ = (v - 1) * 10 + 1;
+                const endQ = v * 10;
+                const best = scores[v];
+                const hasScore = best !== undefined;
+
+                if (hasScore) {
+                    completedCount++;
+                    totalBestScore += best;
+                }
+
+                // Count learned cards in this variant
+                let learnedInVariant = 0;
+                for (let id = startQ; id <= endQ; id++) {
+                    if (learnedSet.has(id)) learnedInVariant++;
+                }
+
+                const card = document.createElement('button');
+                card.onclick = () => startVariant(v);
+                card.className = "text-left bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:border-brand-500 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 group flex flex-col justify-between h-full";
+
+                const statusBadge = currentMode === 'quiz'
+                    ? (hasScore
+                        ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${best >= 8 ? 'bg-emerald-50 text-emerald-700' : best >= 5 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700'}">${best} / 10</span>`
+                        : `<span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-500">Тапсырылмаған</span>`)
+                    : `<span class="px-2.5 py-1 rounded-lg text-xs font-bold ${learnedInVariant === 10 ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">${learnedInVariant} / 10 жатталды</span>`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-base font-extrabold text-slate-900 group-hover:text-brand-600 transition-colors">${v}-нұсқа</span>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-xs font-medium text-slate-500 mb-1">Сұрақтар: ${startQ}–${endQ}</p>
+                        <p class="text-xs text-slate-600 leading-snug">${VARIANT_TOPICS[v - 1]}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-600">
+                        <span>${currentMode === 'quiz' ? (hasScore ? 'Қайта тапсыру' : 'Тестті бастау') : 'Жаттауды бастау'}</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            // Update Overall Progress
+            const pct = Math.round((totalBestScore / 120) * 100);
+            document.getElementById('overall-progress-pct').textContent = `${pct}%`;
+            document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+            document.getElementById('overall-completed').textContent = `${completedCount} / 12`;
+            document.getElementById('overall-score').textContent = `${totalBestScore} / 120`;
+        }
+
+        // Start a Variant in Current Mode
+        function startVariant(variantNum) {
+            currentVariant = variantNum;
+            const startIdx = (variantNum - 1) * 10;
+            variantQuestions = QUESTIONS.slice(startIdx, startIdx + 10);
+            currentIndex = 0;
+
+            if (currentMode === 'quiz') {
+                score = 0;
+                mistakes = [];
+                isAnswered = false;
+                document.getElementById('quiz-variant-badge').textContent = `${variantNum}-нұсқа`;
+                document.getElementById('quiz-live-score').textContent = '0';
+                renderQuizQuestion();
+                showView('view-quiz');
+            } else {
+                document.getElementById('flash-variant-badge').textContent = `${variantNum}-нұсқа • Жаттау`;
+                renderFlashcard();
+                showView('view-flashcard');
+            }
+        }
+
+        // --- TEST MODE LOGIC ---
+        function generateOptions(correctQ) {
+            const distractors = [];
+            const usedAnswers = new Set([correctQ.a.trim()]);
+            const pool = shuffle(QUESTIONS);
+
+            for (const item of pool) {
+                if (distractors.length >= 3) break;
+                const ans = item.a.trim();
+                if (!usedAnswers.has(ans)) {
+                    usedAnswers.add(ans);
+                    distractors.push(ans);
+                }
+            }
+            return shuffle([correctQ.a, ...distractors]);
+        }
+
+        function renderQuizQuestion() {
+            isAnswered = false;
+            const qObj = variantQuestions[currentIndex];
+            const options = generateOptions(qObj);
+            const letters = ['A', 'B', 'C', 'D'];
+
+            document.getElementById('quiz-question-counter').textContent = `Сұрақ ${currentIndex + 1} / 10`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / 10) * 100}%`;
+            document.getElementById('quiz-q-number').textContent = `Сұрақ #${qObj.id}`;
+            document.getElementById('quiz-question-text').textContent = qObj.q;
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            feedbackEl.classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+
+            options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.answer = optText;
+                btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-brand-400 hover:bg-brand-50/40 transition-all duration-150 flex items-start gap-3.5 group";
+                btn.innerHTML = `
+                    <span class="opt-letter w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-brand-100 group-hover:text-brand-700 transition-colors">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-sm sm:text-base text-slate-800 leading-snug font-medium">${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleAnswerClick(btn, optText, qObj));
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function handleAnswerClick(selectedBtn, selectedText, qObj) {
+            if (isAnswered) return; // Prevent double counting / rapid clicks
+            isAnswered = true;
+
+            const isCorrect = selectedText === qObj.a;
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-brand-400', 'hover:bg-brand-50/40');
+                const letterEl = btn.querySelector('.opt-letter');
+
+                if (btn.dataset.answer === qObj.a) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 transition-all flex items-start gap-3.5";
+                    letterEl.className = "opt-letter w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 transition-all flex items-start gap-3.5";
+                    letterEl.className = "opt-letter w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const fbIcon = document.getElementById('quiz-feedback-icon');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbDesc = document.getElementById('quiz-feedback-desc');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            feedbackEl.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-live-score').textContent = score;
+                feedbackEl.classList.add('bg-emerald-50', 'border-emerald-200');
+                fbIcon.className = "w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 font-bold text-sm";
+                fbIcon.textContent = "✓";
+                fbTitle.textContent = "Өте жақсы! Дұрыс жауап.";
+                fbTitle.className = "font-bold text-sm text-emerald-800";
+                fbDesc.textContent = "Келесі сұраққа өтуге болады.";
+            } else {
+                mistakes.push({
+                    id: qObj.id,
+                    q: qObj.q,
+                    userAnswer: selectedText,
+                    correctAnswer: qObj.a
+                });
+                feedbackEl.classList.add('bg-rose-50', 'border-rose-200');
+                fbIcon.className = "w-8 h-8 rounded-full bg-rose-500 text-white flex items-center justify-center shrink-0 font-bold text-sm";
+                fbIcon.textContent = "✕";
+                fbTitle.textContent = "Қате жауап";
+                fbTitle.className = "font-bold text-sm text-rose-800";
+                fbDesc.textContent = `Дұрыс жауап жоғарыда жасыл түспен белгіленді.`;
+            }
+
+            nextBtn.textContent = currentIndex === 9 ? "Нәтижені көру →" : "Келесі сұрақ →";
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                renderQuizQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            saveScore(currentVariant, score);
+            const best = getSavedScores()[currentVariant];
+            const pct = Math.round((score / 10) * 100);
+
+            document.getElementById('result-variant-label').textContent = `${currentVariant}-нұсқа нәтижесі`;
+            document.getElementById('result-score').textContent = `${score} / 10`;
+            document.getElementById('result-percent').textContent = `${pct}%`;
+            document.getElementById('result-best').textContent = `${best} / 10`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const msgEl = document.getElementById('result-message');
+            const subEl = document.getElementById('result-subtext');
+
+            if (score === 10) {
+                emojiEl.textContent = "🏆";
+                msgEl.textContent = "Мінсіз нәтиже! Жарайсың!";
+                subEl.textContent = "Осы нұсқадағы барлық сұрақтарға қатесіз жауап бердіңіз.";
+            } else if (score >= 8) {
+                emojiEl.textContent = "🎉";
+                msgEl.textContent = "Өте жақсы нәтиже!";
+                subEl.textContent = "Емтиханға дайындығыңыз жоғары деңгейде.";
+            } else if (score >= 5) {
+                emojiEl.textContent = "👍";
+                msgEl.textContent = "Жақсы талпыныс!";
+                subEl.textContent = "Қате кеткен сұрақтарды қайталап, нәтижені жақсартыңыз.";
+            } else {
+                emojiEl.textContent = "📚";
+                msgEl.textContent = "Тағы да дайындалу керек";
+                subEl.textContent = "Флэш-карта режимінде жауаптарды жаттап, қайта тапсырып көріңіз.";
+            }
+
+            // Next variant button state
+            const nextVarBtn = document.getElementById('next-variant-btn');
+            if (currentVariant < 12) {
+                nextVarBtn.classList.remove('hidden');
+                nextVarBtn.textContent = `${currentVariant + 1}-нұсқаға өту →`;
+            } else {
+                nextVarBtn.classList.add('hidden');
+            }
+
+            // Mistakes Review
+            const mistakesContainer = document.getElementById('mistakes-container');
+            const mistakesList = document.getElementById('mistakes-list');
+            mistakesList.innerHTML = '';
+
+            if (mistakes.length === 0) {
+                mistakesContainer.classList.add('hidden');
+            } else {
+                mistakesContainer.classList.remove('hidden');
+                mistakes.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = "p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2";
+                    div.innerHTML = `
+                        <div class="text-xs font-bold text-slate-400">Сұрақ #${m.id}</div>
+                        <div class="font-bold text-slate-900 text-sm sm:text-base">${m.q}</div>
+                        <div class="text-xs sm:text-sm text-rose-700 bg-rose-50 px-3 py-2 rounded-xl border border-rose-100">
+                            <span class="font-semibold">Сіздің жауабыңыз:</span> ${m.userAnswer}
+                        </div>
+                        <div class="text-xs sm:text-sm text-emerald-800 bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-100">
+                            <span class="font-semibold">Дұрыс жауап:</span> ${m.correctAnswer}
+                        </div>
+                    `;
+                    mistakesList.appendChild(div);
+                });
+            }
+
+            showView('view-results');
+        }
+
+        function retryVariant() {
+            startVariant(currentVariant);
+        }
+
+        function goToNextVariant() {
+            if (currentVariant < 12) startVariant(currentVariant + 1);
+        }
+
+        // --- FLASHCARD MODE LOGIC ---
+        function renderFlashcard() {
+            const qObj = variantQuestions[currentIndex];
+            const learnedSet = getLearnedSet();
+            const isLearned = learnedSet.has(qObj.id);
+
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.remove('is-flipped');
+
+            document.getElementById('flash-counter').textContent = `${currentIndex + 1} / 10`;
+            document.getElementById('flash-progress-bar').style.width = `${((currentIndex + 1) / 10) * 100}%`;
+            document.getElementById('flash-q-num').textContent = `Сұрақ #${qObj.id}`;
+            document.getElementById('flash-question-text').textContent = qObj.q;
+            document.getElementById('flash-answer-text').textContent = qObj.a;
+
+            let learnedCount = 0;
+            variantQuestions.forEach(item => { if (learnedSet.has(item.id)) learnedCount++; });
+            document.getElementById('flash-learned-badge').textContent = `Жатталды: ${learnedCount} / 10`;
+
+            const markBtn = document.getElementById('flash-mark-btn');
+            if (isLearned) {
+                markBtn.textContent = "✓ Жатталды (алып тастау)";
+                markBtn.className = "w-full sm:w-auto flex-1 px-6 py-3.5 rounded-xl bg-emerald-100 text-emerald-800 text-sm font-semibold hover:bg-emerald-200 transition-colors";
+            } else {
+                markBtn.textContent = "✓ Жаттадым деп белгілеу";
+                markBtn.className = "w-full sm:w-auto flex-1 px-6 py-3.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors shadow-sm";
+            }
+        }
+
+        function flipFlashcard() {
+            document.getElementById('flashcard-inner').classList.toggle('is-flipped');
+        }
+
+        function toggleLearnedCurrent() {
+            const qObj = variantQuestions[currentIndex];
+            const learnedSet = getLearnedSet();
+            if (learnedSet.has(qObj.id)) {
+                learnedSet.delete(qObj.id);
+            } else {
+                learnedSet.add(qObj.id);
+            }
+            saveLearnedSet(learnedSet);
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            currentIndex = (currentIndex - 1 + 10) % 10;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            currentIndex = (currentIndex + 1) % 10;
+            renderFlashcard();
+        }
+
+        // --- RESET MODAL ---
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function confirmResetProgress() {
+            try {
+                localStorage.removeItem(STORAGE_KEY_SCORES);
+                localStorage.removeItem(STORAGE_KEY_LEARNED);
+            } catch {}
+            closeResetModal();
+            goHome();
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>
